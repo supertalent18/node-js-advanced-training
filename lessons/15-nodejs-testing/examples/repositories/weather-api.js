@@ -12,8 +12,8 @@ class WeatherApi {
         this._request = _.get(infrastructure, 'request').createClient(BASE_URL);
     }
 
-    getByCity(city, callback) {
-        let query = '/?q=' + city + '&appid=' + API_KEY;
+    getByConditions(cond, callback) {
+        let query = '/?q=' + cond.city + '&appid=' + API_KEY;
         this._logger.debug({ query: query }, 'New request to Weather API');
         this._request.get(query, callback);
     }

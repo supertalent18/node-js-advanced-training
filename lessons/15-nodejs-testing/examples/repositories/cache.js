@@ -13,7 +13,13 @@ class Cache {
 
     addOne(doc, callback) {
         this._logger.debug({ doc: doc }, 'Add one item to cache');
-        this._collection.insertOne(doc, callback);
+        this._collection.insertOne(doc, function(err, res) {
+            if (err) {
+                return callback(err);
+            }
+
+            callback(null, res.ops[0]);
+        });
     }
 
     getById(id, callback) {
